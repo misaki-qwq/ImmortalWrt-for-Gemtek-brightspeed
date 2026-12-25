@@ -19,7 +19,7 @@ index cae81ea..d87e064 100644
 +	struct device *hif2_dev;
  	int irq;
  	int hif2_irq;
- 	struct mt7996_reg_desc reg;
+ 	struct mt7996_thermal_adc_debug thermal_adc_debug;
 diff --git a/mt7996/pci.c b/mt7996/pci.c
 index 61e7eba..ff05b70 100644
 --- a/mt7996/pci.c
