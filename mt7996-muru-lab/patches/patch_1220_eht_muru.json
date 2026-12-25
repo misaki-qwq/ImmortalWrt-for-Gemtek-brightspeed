@@ -1,0 +1,19 @@
+{
+  "patch_id": "mt7996_wm_1220_eht_muru_break",
+  "bit_mask": "0x1",
+  "issue": "openwrt/mt76#1220",
+  "summary": "Add missing break in muruAddStaRec case MODE_EHT_MU (15) to prevent EHT STA registration into HE/VHT DL MU queues and permanent PFMU Tag1 LM=3/fgSU_MU=1 eBF stall",
+  "target_chip_id": "0x16",
+  "target_fw_ver": "____000000",
+  "target_build_date": "20260721003035",
+  "sites": [
+    {
+      "name": "muruAddStaRec_case_MODE_EHT_MU_break",
+      "function": "muruAddStaRec",
+      "addr": "0xe00fd7a8",
+      "orig_hex": "03c82900630708009307000205482317f40083c6390081ca8317e400854693e707082317f400",
+      "patched_hex": "81450147814703c829006305080093070002054883c6390099c293e707082317f40081471dbf",
+      "rationale": "In-place 38-byte RV32IMC rewrite of case MODE_EHT_MU (0xe00fd7a8..0xe00fd7cd): initializes a1=a4=a5=0, preserves BIT(5)=0x20 (EHT DL MU) and BIT(7)=0x80 (EHT UL MU), and terminates with c.j 0xe00fd702 (-202) instead of falling through into case MODE_HE_MU (0xe00fd7ce) and case MODE_VHT (0xe00fd800). Preserves pure EHT+EHT and HE+HE MU-MIMO."
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+From: sdk-sdo-diff <research@mt7996-muru-lab>
+Subject: [PATCH RFC 1/2] wifi: mt76: mt7996: align WM UNI_VOW_RED_ENABLE with WA RED disable
+
+openwrt/mt76 disables WA-side RED in mt7996_mcu_init_firmware() via
+MCU_WA_PARAM_RED = 0, but never notifies WM via UNI_VOW_RED_ENABLE
+(MCU_UNI_CMD_VOW = 0x37, tag = 0x18).
+
+Live RAM inspection of MT7996 WM 20260721003035 confirms that WM boots
+with u4RedEnable (0x02224ff0) == 1 and acmHwRedTimerHandler active
+(0xe01d133d == 1), creating a WM-on / WA-off RED split-brain state.
+
+WM handler verification (dumps/mt7996_wm_20260721.elf):
+- VOW subtag table 0xe0141e7c[24]: tag = 0x18 -> 0xe00dd2be
+- 0xe00dd2c2: lbu a5, 0x4(a0) (exact 8-byte TLV: tag, len, enable, rsv[3])
+- 0xe00dd2d2: sw a5, -0x10(0x02225000) -> 0x02224ff0
+- 0xe00dd2de: jal 0xe00dd21c (acmHwRedEnable -> stops timer when enable == 0)
+
+Send UNI_VOW_RED_ENABLE with enable = 0 before disabling WA RED so both
+WM and WA remain consistently configured.
+
+Target baseline: openwrt/mt76@d51a5f8f
+---
+diff --git a/mt7996/mcu.c b/mt7996/mcu.c
+index db02a07..927428a 100644
+--- a/mt7996/mcu.c
++++ b/mt7996/mcu.c
+@@ -8650,6 +8650,26 @@ mt7996_mcu_init_rx_airtime(struct mt7996_dev *dev)
+ 				     MCU_WM_UNI_CMD(VOW), true);
+ }
+ 
++static int
++mt7996_mcu_wm_red_disable(struct mt7996_dev *dev)
++{
++	struct {
++		u8 __rsv1[4];
++
++		__le16 tag;
++		__le16 len;
++		u8 enable;
++		u8 __rsv2[3];
++	} __packed req = {
++		.tag = cpu_to_le16(UNI_VOW_RED_ENABLE),
++		.len = cpu_to_le16(sizeof(req) - 4),
++		.enable = 0,
++	};
++
++	return mt76_mcu_send_msg(&dev->mt76, MCU_WM_UNI_CMD(VOW), &req,
++				 sizeof(req), true);
++}
++
+ int mt7996_mcu_init_firmware(struct mt7996_dev *dev)
+ {
+ 	int ret;
+@@ -8692,6 +8712,10 @@ int mt7996_mcu_init_firmware(struct mt7996_dev *dev)
+ 	if (ret)
+ 		return ret;
+ 
++	ret = mt7996_mcu_wm_red_disable(dev);
++	if (ret)
++		return ret;
++
+ 	return mt7996_mcu_wa_cmd(dev, MCU_WA_PARAM_CMD(SET),
+ 				 MCU_WA_PARAM_RED, 0, 0);
+ }
+diff --git a/mt7996/mcu.h b/mt7996/mcu.h
+index 87a7ac9..19edcf5 100644
+--- a/mt7996/mcu.h
++++ b/mt7996/mcu.h
+@@ -1279,6 +1279,7 @@ enum {
+ 	UNI_VOW_FEATURE_CTRL,
+ 	UNI_VOW_RX_AT_AIRTIME_EN = 0x0b,
+ 	UNI_VOW_RX_AT_AIRTIME_CLR_EN = 0x0e,
++	UNI_VOW_RED_ENABLE = 0x18,
+ };
+ 
+ enum {

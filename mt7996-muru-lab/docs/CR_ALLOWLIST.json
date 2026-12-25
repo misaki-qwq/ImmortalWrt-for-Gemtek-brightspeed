@@ -1,0 +1,862 @@
+{
+  "schema_version": 1,
+  "purpose": "Phase 5.1 read-only hardware CR allowlist for openwrt/mt76#1204 Band 1 collapsed-vs-healthy differential capture",
+  "source_elf": "dumps/mt7996_wm_20260721.elf",
+  "zword_binary_id": "7e66d19e7167a11f57fb823f573ed1ab312db041277a9e0f842b5ff5e531a96b",
+  "safety_policy": {
+    "alignment": "32-bit aligned (addr % 4 == 0) only",
+    "access_requirement": "Every entry has an explicit zword-verified RV32IMC lw instruction in WM firmware",
+    "remap_windows": [
+      "0x820c0000..0x820fffff (WF_MAC common / Band 0 / Band 1)",
+      "0x83000000..0x831fffff (WF_PHY common / Band 0 / Band 1)"
+    ],
+    "excluded_classes": [
+      "Write-only registers (no WM lw observed)",
+      "FIFO data ports and PLE/PSE queue status/SER error registers (0x820c0a08..a68, 0x820c80b0/bc/160/164, 0x820c8804..8fec)",
+      "Indirect-access mux selectors and data ports (0x820ca004, 0x820ca020..cb000, 0x820f0098/9c/a0/104, 0x83080ca4/cac)",
+      "SER/reset/abort pulse strobes (0x820c0088, 0x820c100c, 0x820c2004, 0x820c8028, 0x820ca000, 0x820ce800, 0x83088560, 0x83188560)",
+      "Clear-on-read (COR) interrupt status registers and SW/MIB error counters (0x820c03c0/c4)",
+      "Discarded-value lw reads (potential clear-on-read or dummy-read flush: 0x8318f088, 0x831a5010, 0x831ad7d8..0x831ad7e8)"
+    ]
+  },
+  "count": 93,
+  "registers": [
+    {
+      "addr": "0x820f2144",
+      "name_or_block": "WF_AGG_BN1_CTRL_0x144",
+      "wm_xref_addr": "0xe01378ca",
+      "wm_insn": "9c40 (lw a5, 0x0(s1))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Passive 32-bit static control bitmask (WM toggles bit 17 via RMW at 0xe01378bc..0xe01378f6 when s0=1); non-COR, non-FIFO.",
+      "band_scope": "band1"
+    },
+    {
+      "addr": "0x820f22ec",
+      "name_or_block": "WF_AGG_BN1_STS_0x2EC",
+      "wm_xref_addr": "0xe011eb36",
+      "wm_insn": "9c43 (lw a5, 0x0(a5))",
+      "access_observed": "RO (lw)",
+      "safety_note": "Read-only Band 1 WF_AGG status register (low 4 bits polled at 0xe011eb2e..0xe011eb3c); non-COR, non-FIFO.",
+      "band_scope": "band1"
+    },
+    {
+      "addr": "0x820f3000",
+      "name_or_block": "WF_ARB_BN1_CTRL_0x000",
+      "wm_xref_addr": "0xe0039a62",
+      "wm_insn": "9843 (lw a4, 0x0(a5))",
+      "access_observed": "RO (lw)",
+      "safety_note": "Band 1 WF_ARB top control register snapshotted to RAM (0xe02450d8) at 0xe0039a5e..0xe0039a68; static config, non-COR.",
+      "band_scope": "band1"
+    },
+    {
+      "addr": "0x820f4004",
+      "name_or_block": "WF_TMAC_BN1_SEC_CCA_0x004",
+      "wm_xref_addr": "0xe00a5326",
+      "wm_insn": "dc43 (lw a5, 0x4(a5))",
+      "access_observed": "RO (lw) / RMW",
+      "safety_note": "Band 1 WF_TMAC SEC_CCA/TMAC config read during BW switch (0xe00a5326) and RMW'd by timer 0xe00ff8de; non-COR, non-FIFO.",
+      "band_scope": "band1"
+    },
+    {
+      "addr": "0x820f4394",
+      "name_or_block": "WF_TMAC_BN1_CFG_0x394",
+      "wm_xref_addr": "0xe0132098",
+      "wm_insn": "d84a (lw a4, 0x14(a3))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Band 1 WF_TMAC static config register (bits [17:16] RMW'd at 0xe0132098..0xe013209e); non-COR, non-FIFO.",
+      "band_scope": "band1"
+    },
+    {
+      "addr": "0x820f439c",
+      "name_or_block": "WF_TMAC_BN1_CFG_0x39C",
+      "wm_xref_addr": "0xe01320b8",
+      "wm_insn": "d04e (lw a2, 0x1c(a3))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Band 1 WF_TMAC static config register (bits [17:16] RMW'd at 0xe01320b8..0xe01320c0); non-COR, non-FIFO.",
+      "band_scope": "band1"
+    },
+    {
+      "addr": "0x820f506c",
+      "name_or_block": "WF_RMAC_BN1_CFG_0x06C",
+      "wm_xref_addr": "0xe012c5e6",
+      "wm_insn": "e857 (lw a0, 0x6c(a5))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Band 1 WF_RMAC config register (low 6 bits RMW'd via 0xe012c5f8 -> 0xe012c5e6); non-COR, non-FIFO.",
+      "band_scope": "band1"
+    },
+    {
+      "addr": "0x820f53e4",
+      "name_or_block": "WF_RMAC_BN1_CFG_0x3E4",
+      "wm_xref_addr": "0xe012c5bc",
+      "wm_insn": "9843 (lw a4, 0x0(a5))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Band 1 WF_RMAC config register (bits [19:16] RMW'd at 0xe012c5bc..0xe012c5c8); non-COR, non-FIFO.",
+      "band_scope": "band1"
+    },
+    {
+      "addr": "0x820f5600",
+      "name_or_block": "WF_RMAC_BN1_CFG_0x600",
+      "wm_xref_addr": "0xe012c59c",
+      "wm_insn": "9843 (lw a4, 0x0(a5))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Band 1 WF_RMAC config register (bit 9 RMW'd at 0xe012c59c..0xe012c5a6); non-COR, non-FIFO.",
+      "band_scope": "band1"
+    },
+    {
+      "addr": "0x820fc004",
+      "name_or_block": "WF_MURU_BN1_CFG_0x004",
+      "wm_xref_addr": "0xe012c582",
+      "wm_insn": "c843 (lw a0, 0x4(a5))",
+      "access_observed": "RO (lw)",
+      "safety_note": "Band 1 WF_MURU/ETBF control/status read at 0xe012c57e..0xe012c586; non-COR, non-FIFO.",
+      "band_scope": "band1"
+    },
+    {
+      "addr": "0x820fe04c",
+      "name_or_block": "WF_BN1_CTRL_0x04C",
+      "wm_xref_addr": "0xe012c752",
+      "wm_insn": "7847 (lw a4, 0x4c(a4))",
+      "access_observed": "RO (lw)",
+      "safety_note": "Band 1 MAC register read via getter at 0xe012c74e..0xe012c756; non-COR, non-FIFO.",
+      "band_scope": "band1"
+    },
+    {
+      "addr": "0x820e2144",
+      "name_or_block": "WF_AGG_BN0_CTRL_0x144",
+      "wm_xref_addr": "0xe01378ca",
+      "wm_insn": "9c40 (lw a5, 0x0(s1))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Band 0 counterpart of 0x820f2144 (s0=0 path at 0xe01378c2..0xe01378f6); non-COR, non-FIFO.",
+      "band_scope": "band0"
+    },
+    {
+      "addr": "0x820e3000",
+      "name_or_block": "WF_ARB_BN0_CTRL_0x000",
+      "wm_xref_addr": "0xe0039a54",
+      "wm_insn": "9843 (lw a4, 0x0(a5))",
+      "access_observed": "RO (lw)",
+      "safety_note": "Band 0 counterpart of 0x820f3000 snapshotted at 0xe0039a50..0xe0039a5a; non-COR.",
+      "band_scope": "band0"
+    },
+    {
+      "addr": "0x820e4004",
+      "name_or_block": "WF_TMAC_BN0_SEC_CCA_0x004",
+      "wm_xref_addr": "0xe00a5320",
+      "wm_insn": "d843 (lw a4, 0x4(a5))",
+      "access_observed": "RO (lw) / RMW",
+      "safety_note": "Band 0 counterpart of 0x820f4004 read at 0xe00a5320; non-COR.",
+      "band_scope": "band0"
+    },
+    {
+      "addr": "0x820e4394",
+      "name_or_block": "WF_TMAC_BN0_CFG_0x394",
+      "wm_xref_addr": "0xe0132080",
+      "wm_insn": "584a (lw a4, 0x14(a2))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Band 0 counterpart of 0x820f4394 RMW'd at 0xe0132080; non-COR.",
+      "band_scope": "band0"
+    },
+    {
+      "addr": "0x820e439c",
+      "name_or_block": "WF_TMAC_BN0_CFG_0x39C",
+      "wm_xref_addr": "0xe01320b0",
+      "wm_insn": "484e (lw a0, 0x1c(a2))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Band 0 counterpart of 0x820f439c RMW'd at 0xe01320b0; non-COR.",
+      "band_scope": "band0"
+    },
+    {
+      "addr": "0x820e506c",
+      "name_or_block": "WF_RMAC_BN0_CFG_0x06C",
+      "wm_xref_addr": "0xe012c5e6",
+      "wm_insn": "e857 (lw a0, 0x6c(a5))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Band 0 counterpart of 0x820f506c RMW'd at 0xe012c5e2..0xe012c5f2; non-COR.",
+      "band_scope": "band0"
+    },
+    {
+      "addr": "0x820ee04c",
+      "name_or_block": "WF_BN0_CTRL_0x04C",
+      "wm_xref_addr": "0xe012c748",
+      "wm_insn": "7847 (lw a4, 0x4c(a4))",
+      "access_observed": "RO (lw)",
+      "safety_note": "Band 0 counterpart of 0x820fe04c read at 0xe012c744..0xe012c74a; non-COR.",
+      "band_scope": "band0"
+    },
+    {
+      "addr": "0x820c00b0",
+      "name_or_block": "WF_PLE_CTRL_0x0B0",
+      "wm_xref_addr": "0xe00bb8e2",
+      "wm_insn": "83a7070b (lw a5, 0xb0(a5))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Static control bitmask (bit 20 RMW'd at 0xe00bb8de..0xe00bb8fc); non-COR, non-FIFO.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c0360",
+      "name_or_block": "WF_PLE_STS_0x360",
+      "wm_xref_addr": "0xe00bb9d0",
+      "wm_insn": "03a50736 (lw a0, 0x360(a5))",
+      "access_observed": "RO (lw)",
+      "safety_note": "Read-only field getter at 0xe00bb9cc..0xe00bb9d8; non-COR, non-FIFO.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c0490",
+      "name_or_block": "WF_PLE_CFG_0x490",
+      "wm_xref_addr": "0xe00bb8b8",
+      "wm_insn": "9843 (lw a4, 0x0(a5))",
+      "access_observed": "RO (lw)",
+      "safety_note": "Read-only halfword getter (band 0/1 path at 0xe00bb8d4 -> 0xe00bb8b8); non-COR.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c0494",
+      "name_or_block": "WF_PLE_CFG_0x494",
+      "wm_xref_addr": "0xe00bb8b8",
+      "wm_insn": "9843 (lw a4, 0x0(a5))",
+      "access_observed": "RO (lw)",
+      "safety_note": "Read-only halfword getter (band 2 path at 0xe00bb8b0 -> 0xe00bb8b8); non-COR.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c1000",
+      "name_or_block": "WF_PSE_CTRL_0x000",
+      "wm_xref_addr": "0xe00b4e82",
+      "wm_insn": "1c43 (lw a5, 0x0(a4))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Static control register (bit 24 RMW'd at 0xe00b4e7e..0xe00b4e8a); non-COR, non-FIFO.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c2014",
+      "name_or_block": "WF_UMAC_CFG_0x014",
+      "wm_xref_addr": "0xe00b987c",
+      "wm_insn": "dc4b (lw a5, 0x14(a5))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Simple getter/setter config register at 0xe00b9878..0xe00b9888; non-COR, non-FIFO.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c2090",
+      "name_or_block": "WF_UMAC_CFG_0x090",
+      "wm_xref_addr": "0xe00b9806",
+      "wm_insn": "03a70709 (lw a4, 0x90(a5))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Static bitfield config register RMW'd at 0xe00b9802..0xe00b9810; non-COR, non-FIFO.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c20b8",
+      "name_or_block": "WF_UMAC_CFG_0x0B8",
+      "wm_xref_addr": "0xe00b981c",
+      "wm_insn": "83a7860b (lw a5, 0xb8(a3))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Static bitfield config register RMW'd at 0xe00b9818..0xe00b9828; non-COR, non-FIFO.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c20e0",
+      "name_or_block": "WF_UMAC_CFG_0x0E0",
+      "wm_xref_addr": "0xe00b97c0",
+      "wm_insn": "83a7070e (lw a5, 0xe0(a5))",
+      "access_observed": "RO (lw)",
+      "safety_note": "Simple getter register read at 0xe00b97bc..0xe00b97c4; non-COR, non-FIFO.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c20f0",
+      "name_or_block": "WF_UMAC_CFG_0x0F0",
+      "wm_xref_addr": "0xe00b97ce",
+      "wm_insn": "83a7070f (lw a5, 0xf0(a5))",
+      "access_observed": "RO (lw)",
+      "safety_note": "Simple getter register read at 0xe00b97ca..0xe00b97d2; non-COR, non-FIFO.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c20f4",
+      "name_or_block": "WF_UMAC_CFG_0x0F4",
+      "wm_xref_addr": "0xe00b97dc",
+      "wm_insn": "83a7470f (lw a5, 0xf4(a5))",
+      "access_observed": "RO (lw)",
+      "safety_note": "Simple getter register read at 0xe00b97d8..0xe00b97e0; non-COR, non-FIFO.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c20f8",
+      "name_or_block": "WF_UMAC_CFG_0x0F8",
+      "wm_xref_addr": "0xe00b97ea",
+      "wm_insn": "83a7870f (lw a5, 0xf8(a5))",
+      "access_observed": "RO (lw)",
+      "safety_note": "Simple getter register read at 0xe00b97e6..0xe00b97ee; non-COR, non-FIFO.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c20fc",
+      "name_or_block": "WF_UMAC_CFG_0x0FC",
+      "wm_xref_addr": "0xe00b97f8",
+      "wm_insn": "83a7c70f (lw a5, 0xfc(a5))",
+      "access_observed": "RO (lw)",
+      "safety_note": "Simple getter register read at 0xe00b97f4..0xe00b97fc; non-COR, non-FIFO.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c2120",
+      "name_or_block": "WF_UMAC_CFG_0x120",
+      "wm_xref_addr": "0xe00b9834",
+      "wm_insn": "83270712 (lw a5, 0x120(a4))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Static config register (bits [9:8] RMW'd at 0xe00b9830..0xe00b983e); non-COR, non-FIFO.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c2148",
+      "name_or_block": "WF_UMAC_CFG_0x148",
+      "wm_xref_addr": "0xe00b9862",
+      "wm_insn": "83a78714 (lw a5, 0x148(a5))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Simple getter/setter config register at 0xe00b985e..0xe00b9870; non-COR, non-FIFO.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c214c",
+      "name_or_block": "WF_UMAC_CFG_0x14C",
+      "wm_xref_addr": "0xe00b9848",
+      "wm_insn": "83a7c714 (lw a5, 0x14c(a5))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Simple getter/setter config register at 0xe00b9844..0xe00b9856; non-COR, non-FIFO.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c2190",
+      "name_or_block": "WF_UMAC_CFG_0x190",
+      "wm_xref_addr": "0xe00b995c",
+      "wm_insn": "83a70719 (lw a5, 0x190(a5))",
+      "access_observed": "RO (lw)",
+      "safety_note": "Simple getter register read at 0xe00b9958..0xe00b9960; non-COR, non-FIFO.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c21a4",
+      "name_or_block": "WF_UMAC_CFG_0x1A4",
+      "wm_xref_addr": "0xe00b996a",
+      "wm_insn": "83a7471a (lw a5, 0x1a4(a5))",
+      "access_observed": "RO (lw)",
+      "safety_note": "Simple getter register read at 0xe00b9966..0xe00b996e; non-COR, non-FIFO.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c21a8",
+      "name_or_block": "WF_UMAC_CFG_0x1A8",
+      "wm_xref_addr": "0xe00b9978",
+      "wm_insn": "83a7871a (lw a5, 0x1a8(a5))",
+      "access_observed": "RO (lw)",
+      "safety_note": "Simple getter register read at 0xe00b9974..0xe00b997c; non-COR, non-FIFO.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c21ac",
+      "name_or_block": "WF_UMAC_CFG_0x1AC",
+      "wm_xref_addr": "0xe00b9986",
+      "wm_insn": "83a7c71a (lw a5, 0x1ac(a5))",
+      "access_observed": "RO (lw)",
+      "safety_note": "Simple getter register read at 0xe00b9982..0xe00b998a; non-COR, non-FIFO.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c80b4",
+      "name_or_block": "WF_UMAC_TOP_0x0B4",
+      "wm_xref_addr": "0xe00b9892",
+      "wm_insn": "83a7460b (lw a5, 0xb4(a3))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Static bitmask control register RMW'd at 0xe00b988e..0xe00b98a0; non-COR, non-FIFO.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820ca0a0",
+      "name_or_block": "WF_MURU_TOP_CFG_0x0A0",
+      "wm_xref_addr": "0xe00d6dac",
+      "wm_insn": "8327070a (lw a5, 0xa0(a4))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Common WF_MURU/PFMU static control register (bit 0 RMW'd at 0xe00d6da8..0xe00d6db6); non-COR, non-FIFO.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820ca0b0",
+      "name_or_block": "WF_MURU_TOP_CFG_0x0B0",
+      "wm_xref_addr": "0xe0127e4a",
+      "wm_insn": "03a7070b (lw a4, 0xb0(a5))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Common WF_MURU/PFMU 64-bit config low word (getter/setter at 0xe0127e46..0xe0127e5e); non-COR, non-FIFO.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820ca0b4",
+      "name_or_block": "WF_MURU_TOP_CFG_0x0B4",
+      "wm_xref_addr": "0xe0127e50",
+      "wm_insn": "83a7470b (lw a5, 0xb4(a5))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Common WF_MURU/PFMU 64-bit config high word (getter/setter at 0xe0127e50..0xe0127e66); non-COR, non-FIFO.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820cc040",
+      "name_or_block": "WF_WTBLON_CFG_0x040",
+      "wm_xref_addr": "0xe00bbb74",
+      "wm_insn": "bc43 (lw a5, 0x40(a5))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Static control register (bits [2:1] RMW'd at 0xe00bbb70..0xe00bbb8e); non-COR, non-FIFO.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820cc048",
+      "name_or_block": "WF_WTBLON_CFG_0x048",
+      "wm_xref_addr": "0xe00bb894",
+      "wm_insn": "b847 (lw a4, 0x48(a5))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Static control register (bit 2 RMW'd at 0xe00bb890..0xe00bb8a6); non-COR, non-FIFO.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820cc160",
+      "name_or_block": "WF_WTBLON_CFG_0x160",
+      "wm_xref_addr": "0xe00bb9de",
+      "wm_insn": "83270716 (lw a5, 0x160(a4))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Static bitfield config register RMW'd at 0xe00bb9da..0xe00bb9f2; non-COR, non-FIFO.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820cc164",
+      "name_or_block": "WF_WTBLON_CFG_0x164",
+      "wm_xref_addr": "0xe00bb9fe",
+      "wm_insn": "83a74616 (lw a5, 0x164(a3))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Static bitfield config register RMW'd at 0xe00bb9fa..0xe00bba16; non-COR, non-FIFO.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820cc804",
+      "name_or_block": "WF_WTBLON_CFG_0x804",
+      "wm_xref_addr": "0xe00b4e64",
+      "wm_insn": "83274780 (lw a5, -0x7fc(a4))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Static control register (bit 25 RMW'd at 0xe00b4e60..0xe00b4e6e); non-COR, non-FIFO.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820d1000",
+      "name_or_block": "WF_COMMON_CFG_0x000",
+      "wm_xref_addr": "0xe0099bc2",
+      "wm_insn": "1c43 (lw a5, 0x0(a4))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Common MAC/PHY config register (low byte preserved via RMW at 0xe0099bbe..0xe0099bca); non-COR, non-FIFO.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820d1280",
+      "name_or_block": "WF_COMMON_CFG_0x280",
+      "wm_xref_addr": "0xe00b5de0",
+      "wm_insn": "83270728 (lw a5, 0x280(a4))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Common MAC/PHY bitmask register (set/clear bitmask via RMW at 0xe00b5ddc..0xe00b5dfc); non-COR, non-FIFO.",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x831000c4",
+      "name_or_block": "PHY_BN1_WF0_BW_0x0C4",
+      "wm_xref_addr": "0xe00c1816",
+      "wm_insn": "8326470c (lw a3, 0xc4(a4))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "BW-change path (0xe00c1816): Band 1 WF0 PHY register snapshotted/restored; non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x83100108",
+      "name_or_block": "PHY_BN1_WF0_BW_0x108",
+      "wm_xref_addr": "0xe00c1824",
+      "wm_insn": "03278710 (lw a4, 0x108(a4))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "BW-change path (0xe00c1824): Band 1 WF0 PHY register snapshotted/restored; non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x83100120",
+      "name_or_block": "PHY_BN1_WF0_CFG_0x120",
+      "wm_xref_addr": "0xe0125144",
+      "wm_insn": "9853 (lw a4, 0x20(a5))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Band 1 WF0 PHY static config (bits [6:0] RMW'd at 0xe0125144..0xe012514c); non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x83100130",
+      "name_or_block": "PHY_BN1_WF0_CFG_0x130",
+      "wm_xref_addr": "0xe012514e",
+      "wm_insn": "985b (lw a4, 0x30(a5))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Band 1 WF0 PHY static config (bits [6:0] RMW'd at 0xe012514e..0xe012515a); non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831003f8",
+      "name_or_block": "PHY_BN1_WF0_STS_0x3F8",
+      "wm_xref_addr": "0xe0123324",
+      "wm_insn": "03a3873f (lw t1, 0x3f8(a5))",
+      "access_observed": "RO (lw)",
+      "safety_note": "Band 1 WF0 read-only PHY status byte [31:24] at 0xe0123320..0xe0123324; non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831100c4",
+      "name_or_block": "PHY_BN1_WF1_BW_0x0C4",
+      "wm_xref_addr": "0xe00c182e",
+      "wm_insn": "8326470c (lw a3, 0xc4(a4))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "BW-change path (0xe00c182e): Band 1 WF1 PHY register; non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x83110108",
+      "name_or_block": "PHY_BN1_WF1_BW_0x108",
+      "wm_xref_addr": "0xe00c1834",
+      "wm_insn": "03278710 (lw a4, 0x108(a4))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "BW-change path (0xe00c1834): Band 1 WF1 PHY register; non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x83110120",
+      "name_or_block": "PHY_BN1_WF1_CFG_0x120",
+      "wm_xref_addr": "0xe0125164",
+      "wm_insn": "9853 (lw a4, 0x20(a5))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Band 1 WF1 PHY static config (bits [6:0] RMW'd at 0xe0125164..0xe0125170); non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x83110130",
+      "name_or_block": "PHY_BN1_WF1_CFG_0x130",
+      "wm_xref_addr": "0xe0125172",
+      "wm_insn": "985b (lw a4, 0x30(a5))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Band 1 WF1 PHY static config (bits [6:0] RMW'd at 0xe0125172..0xe012517e); non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831103f8",
+      "name_or_block": "PHY_BN1_WF1_STS_0x3F8",
+      "wm_xref_addr": "0xe012332c",
+      "wm_insn": "83a8873f (lw a7, 0x3f8(a5))",
+      "access_observed": "RO (lw)",
+      "safety_note": "Band 1 WF1 read-only PHY status byte [31:24] at 0xe0123328..0xe012332c; non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x8311fc0c",
+      "name_or_block": "PHY_BN1_RF_BW_0xC0C",
+      "wm_xref_addr": "0xe00cad24",
+      "wm_insn": "03a7c8c0 (lw a4, -0x3f4(a7))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "BW-change path (0xe00cad24): Band 1 PHY/RF BW control bitmask RMW; non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831200c4",
+      "name_or_block": "PHY_BN1_WF2_BW_0x0C4",
+      "wm_xref_addr": "0xe00c183e",
+      "wm_insn": "8326470c (lw a3, 0xc4(a4))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "BW-change path (0xe00c183e): Band 1 WF2 PHY register; non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x83120108",
+      "name_or_block": "PHY_BN1_WF2_BW_0x108",
+      "wm_xref_addr": "0xe00c1844",
+      "wm_insn": "03278710 (lw a4, 0x108(a4))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "BW-change path (0xe00c1844): Band 1 WF2 PHY register; non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x83120120",
+      "name_or_block": "PHY_BN1_WF2_CFG_0x120",
+      "wm_xref_addr": "0xe0125188",
+      "wm_insn": "9853 (lw a4, 0x20(a5))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Band 1 WF2 PHY static config (bits [6:0] RMW'd at 0xe0125188..0xe0125194); non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x83120130",
+      "name_or_block": "PHY_BN1_WF2_CFG_0x130",
+      "wm_xref_addr": "0xe0125196",
+      "wm_insn": "985b (lw a4, 0x30(a5))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Band 1 WF2 PHY static config (bits [6:0] RMW'd at 0xe0125196..0xe01251a2); non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831203f8",
+      "name_or_block": "PHY_BN1_WF2_STS_0x3F8",
+      "wm_xref_addr": "0xe0123334",
+      "wm_insn": "03a8873f (lw a6, 0x3f8(a5))",
+      "access_observed": "RO (lw)",
+      "safety_note": "Band 1 WF2 read-only PHY status byte [31:24] at 0xe0123330..0xe0123334; non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831300c4",
+      "name_or_block": "PHY_BN1_WF3_BW_0x0C4",
+      "wm_xref_addr": "0xe00c184e",
+      "wm_insn": "8326470c (lw a3, 0xc4(a4))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "BW-change path (0xe00c184e): Band 1 WF3 PHY register; non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x83130108",
+      "name_or_block": "PHY_BN1_WF3_BW_0x108",
+      "wm_xref_addr": "0xe00c1854",
+      "wm_insn": "03278710 (lw a4, 0x108(a4))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "BW-change path (0xe00c1854): Band 1 WF3 PHY register; non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831303f8",
+      "name_or_block": "PHY_BN1_WF3_STS_0x3F8",
+      "wm_xref_addr": "0xe0123340",
+      "wm_insn": "83a7873f (lw a5, 0x3f8(a5))",
+      "access_observed": "RO (lw)",
+      "safety_note": "Band 1 WF3 read-only PHY status byte [31:24] at 0xe012333c..0xe0123340; non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x83180000",
+      "name_or_block": "PHY_BN1_RX_CTRL_0x000",
+      "wm_xref_addr": "0xe00b542a",
+      "wm_insn": "1443 (lw a3, 0x0(a4))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Band 1 PHY RX control (bits [28:24] & [20:16] RMW'd at 0xe00b542a..0xe00b544a); non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x83180014",
+      "name_or_block": "PHY_BN1_RX_CTRL_0x014",
+      "wm_xref_addr": "0xe00b516a",
+      "wm_insn": "dc4b (lw a5, 0x14(a5))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Band 1 PHY RX control (bit 13 RMW'd at 0xe00b5166..0xe00b5178); non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x83180038",
+      "name_or_block": "PHY_BN1_RX_STS_0x038",
+      "wm_xref_addr": "0xe00b4aa0",
+      "wm_insn": "83278803 (lw a5, 0x38(a6))",
+      "access_observed": "RO (lw)",
+      "safety_note": "Band 1 PHY RX status/config read at 0xe00b4a9c..0xe00b4aa0; non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x8318003c",
+      "name_or_block": "PHY_BN1_RX_CTRL_0x03C",
+      "wm_xref_addr": "0xe00b554c",
+      "wm_insn": "d85f (lw a4, 0x3c(a5))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Band 1 PHY RX control (bits [3:2] RMW'd at 0xe00b5548..0xe00b5558); non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x8318c1a0",
+      "name_or_block": "PHY_BN1_BW_CCA_0x1A0",
+      "wm_xref_addr": "0xe00bedaa",
+      "wm_insn": "8327071a (lw a5, 0x1a0(a4))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "BW-change path (0xe00bedaa): Band 1 PHY bit 10 cleared via RMW; non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831a2014",
+      "name_or_block": "PHY_BN1_TX_CTRL_0x014",
+      "wm_xref_addr": "0xe00b500a",
+      "wm_insn": "5c4b (lw a5, 0x14(a4))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Band 1 PHY TX control (bit 23 RMW'd at 0xe00b5006..0xe00b5018); non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831a2030",
+      "name_or_block": "PHY_BN1_TX_CTRL_0x030",
+      "wm_xref_addr": "0xe00b4f4a",
+      "wm_insn": "1c5b (lw a5, 0x30(a4))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Band 1 PHY TX control (bits [30:28] RMW'd at 0xe00b4f46..0xe00b4f58); non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831a2114",
+      "name_or_block": "PHY_BN1_TX_CTRL_0x114",
+      "wm_xref_addr": "0xe00b5022",
+      "wm_insn": "83274711 (lw a5, 0x114(a4))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Band 1 PHY TX control (bit 23 RMW'd at 0xe00b501e..0xe00b5032); non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831a3078",
+      "name_or_block": "PHY_BN1_BW_CFG_0x078",
+      "wm_xref_addr": "0xe0040fe6",
+      "wm_insn": "bc5e (lw a5, 0x78(a3))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "BW-change PHY HAL (0xe0040fe6): Band 1 PHY RMW config register; non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831a307c",
+      "name_or_block": "PHY_BN1_BW_CFG_0x07C",
+      "wm_xref_addr": "0xe0040ff0",
+      "wm_insn": "fc5e (lw a5, 0x7c(a3))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "BW-change PHY HAL (0xe0040ff0): Band 1 PHY RMW config register; non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831a5008",
+      "name_or_block": "PHY_BN1_CTRL_0x008",
+      "wm_xref_addr": "0xe00b5062",
+      "wm_insn": "1c47 (lw a5, 0x8(a4))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "Band 1 PHY control (bit 0 RMW'd at 0xe00b505e..0xe00b506c); non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831a5014",
+      "name_or_block": "PHY_BN1_STS_0x014",
+      "wm_xref_addr": "0xe00b50e6",
+      "wm_insn": "9c43 (lw a5, 0x0(a5))",
+      "access_observed": "RO (lw)",
+      "safety_note": "Band 1 PHY getter register (a1==0 path via 0xe00b50f0 -> 0xe00b50e6); non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831a5024",
+      "name_or_block": "PHY_BN1_STS_0x024",
+      "wm_xref_addr": "0xe00b50e6",
+      "wm_insn": "9c43 (lw a5, 0x0(a5))",
+      "access_observed": "RO (lw)",
+      "safety_note": "Band 1 PHY getter register (a1!=0 path via 0xe00b50dc -> 0xe00b50e6); non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831a5c00",
+      "name_or_block": "PHY_BN1_BW_CFG_0xC00",
+      "wm_xref_addr": "0xe0040fa0",
+      "wm_insn": "83a706c0 (lw a5, -0x400(a3))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "BW-change PHY HAL (0xe0040fa0): Band 1 PHY bit 0 RMW; non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831a5df0",
+      "name_or_block": "PHY_BN1_BW_CFG_0xDF0",
+      "wm_xref_addr": "0xe0040fb0",
+      "wm_insn": "83a706df (lw a5, -0x210(a3))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "BW-change PHY HAL (0xe0040fb0): Band 1 PHY bits [3:0] RMW; non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831ad250",
+      "name_or_block": "PHY_BN1_BW_CFG_0x250",
+      "wm_xref_addr": "0xe0041000",
+      "wm_insn": "83a70625 (lw a5, 0x250(a3))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "BW-change PHY HAL (0xe0041000): Band 1 PHY RMW config register; non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831ada20",
+      "name_or_block": "PHY_BN1_BW_CFG_0xA20",
+      "wm_xref_addr": "0xe0040fc4",
+      "wm_insn": "832706a2 (lw a5, -0x5e0(a2))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "BW-change PHY HAL (0xe0040fc4): Band 1 PHY bits [11:8] RMW; non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831ada2c",
+      "name_or_block": "PHY_BN1_BW_CFG_0xA2C",
+      "wm_xref_addr": "0xe0040fd6",
+      "wm_insn": "8327c6a2 (lw a5, -0x5d4(a2))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "BW-change PHY HAL (0xe0040fd6): Band 1 PHY RMW config register; non-COR, non-FIFO.",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x8301fc00",
+      "name_or_block": "PHY_CMN_BW_STS_0xC00",
+      "wm_xref_addr": "0xe00c1068",
+      "wm_insn": "03a707c0 (lw a4, -0x400(a5))",
+      "access_observed": "RO (lw)",
+      "safety_note": "BW-change path (0xe00c1068): PHY common status/version read at 0xe00c1064..0xe00c1070; non-COR, non-FIFO.",
+      "band_scope": "common_phy"
+    },
+    {
+      "addr": "0x8301fc0c",
+      "name_or_block": "PHY_BN0_RF_BW_0xC0C",
+      "wm_xref_addr": "0xe00cad18",
+      "wm_insn": "0327c3c0 (lw a4, -0x3f4(t1))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "BW-change path (0xe00cad18): Band 0 counterpart of 0x8311fc0c; non-COR, non-FIFO.",
+      "band_scope": "band0_phy"
+    },
+    {
+      "addr": "0x8308c1a0",
+      "name_or_block": "PHY_BN0_BW_CCA_0x1A0",
+      "wm_xref_addr": "0xe00bed9a",
+      "wm_insn": "8327071a (lw a5, 0x1a0(a4))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "BW-change path (0xe00bed9a): Band 0 counterpart of 0x8318c1a0; non-COR, non-FIFO.",
+      "band_scope": "band0_phy"
+    },
+    {
+      "addr": "0x8308e334",
+      "name_or_block": "PHY_BN0_BW_CFG_0x334",
+      "wm_xref_addr": "0xe00c7fce",
+      "wm_insn": "03a74733 (lw a4, 0x334(a5))",
+      "access_observed": "RMW (lw + sw)",
+      "safety_note": "BW-change path (0xe00c7fce): PHY low byte RMW to 0x14; non-COR, non-FIFO.",
+      "band_scope": "band0_phy"
+    },
+    {
+      "addr": "0x8308fd04",
+      "name_or_block": "PHY_BN0_BW_STS_0xD04",
+      "wm_xref_addr": "0xe00c8f38",
+      "wm_insn": "83a545d0 (lw a1, -0x2fc(a1))",
+      "access_observed": "RO (lw)",
+      "safety_note": "BW-change path (0xe00c8f38): PHY status read in 0xe00c8f34; non-COR, non-FIFO.",
+      "band_scope": "band0_phy"
+    },
+    {
+      "addr": "0x830ad434",
+      "name_or_block": "PHY_CMN_BW_CFG_0x434",
+      "wm_xref_addr": "0xe00c1424",
+      "wm_insn": "83a74743 (lw a5, 0x434(a5))",
+      "access_observed": "RO (lw) / RMW",
+      "safety_note": "BW-change path (0xe00c1424, also 0xe0032980): PHY config/status read; non-COR, non-FIFO.",
+      "band_scope": "common_phy"
+    },
+    {
+      "addr": "0x830ad750",
+      "name_or_block": "PHY_CMN_BW_STS_0x750",
+      "wm_xref_addr": "0xe00cda80",
+      "wm_insn": "03a50775 (lw a0, 0x750(a5))",
+      "access_observed": "RO (lw)",
+      "safety_note": "BW-change path (0xe00cda80): simple getter returning *(0x830ad750); non-COR, non-FIFO.",
+      "band_scope": "common_phy"
+    }
+  ]
+}

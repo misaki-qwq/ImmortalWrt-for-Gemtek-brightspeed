@@ -1,0 +1,32 @@
+From: mt7996-muru-lab <mt7996-muru-lab@local>
+Subject: [PATCH 2/2] wifi: mt76: mt7996: add dl_ofdma module parameter for STA_REC_MURU
+
+Target base: openwrt/mt76 commit d51a5f8f + 0001-mt7996-wm-muru-hotpatch.patch
+
+Exposes a dl_ofdma bool module parameter (default true) controlling
+muru->cfg.ofdma_dl_en in mt7996_mcu_sta_muru_tlv(). Provides a complementary
+host-side fallback/A-B diagnostic knob alongside the WM hotpatch.
+
+---
+--- a/mt7996/mcu.c
++++ b/mt7996/mcu.c
+@@ -114,6 +114,10 @@
+ MODULE_PARM_DESC(wm_hotpatch_mask,
+ 		 "Pre-start WM RAM hotpatch bitmask (BIT0=#1220 EHT/HE MU, BIT1=#1204 DL OFDMA, 0=off)");
+ 
++static bool dl_ofdma = true;
++module_param(dl_ofdma, bool, 0644);
++MODULE_PARM_DESC(dl_ofdma, "Enable DL OFDMA in STA_REC_MURU");
++
+ static u8
+ mt7996_mcu_get_sta_nss(u16 mcs_map)
+ {
+@@ -3378,7 +3382,7 @@
+ 			       link_conf->he_mu_beamformer ||
+ 			       link_conf->vht_mu_beamformer ||
+ 			       link_conf->vht_mu_beamformee;
+-	muru->cfg.ofdma_dl_en = true;
++	muru->cfg.ofdma_dl_en = dl_ofdma;
+ 
+ 	if (link_sta->vht_cap.vht_supported)
+ 		muru->mimo_dl.vht_mu_bfee =

@@ -1,0 +1,664 @@
+{
+  "schema_version": 1,
+  "label": "healthy_b",
+  "captured_at_utc": "2026-12-25T12:07:02Z",
+  "duration_s": 0.225,
+  "allowlist_path": "docs/CR_ALLOWLIST.json",
+  "allowlist_sha256": "8782715a9d829d20fc4b78881928921576f67e7f00e7f6ce59f1a5f3f7feac49",
+  "count": 93,
+  "values": {
+    "0x820f2144": "0x00000000",
+    "0x820f22ec": "0x00000000",
+    "0x820f3000": "0xf0007001",
+    "0x820f4004": "0x48008410",
+    "0x820f4394": "0x00020000",
+    "0x820f439c": "0x00020000",
+    "0x820f506c": "0x00000000",
+    "0x820f53e4": "0xfffe7eff",
+    "0x820f5600": "0x0b0f0f0f",
+    "0x820fc004": "0x70000000",
+    "0x820fe04c": "0x0500544b",
+    "0x820e2144": "0x00000000",
+    "0x820e3000": "0xf0007001",
+    "0x820e4004": "0x48008410",
+    "0x820e4394": "0x00020000",
+    "0x820e439c": "0x00020000",
+    "0x820e506c": "0x00000000",
+    "0x820ee04c": "0x0500544b",
+    "0x820c00b0": "0x00100000",
+    "0x820c0360": "0xf133fbbf",
+    "0x820c0490": "0x00000000",
+    "0x820c0494": "0x00000000",
+    "0x820c1000": "0x00100001",
+    "0x820c2014": "0x050173ff",
+    "0x820c2090": "0x00000501",
+    "0x820c20b8": "0x6090e088",
+    "0x820c20e0": "0x00000205",
+    "0x820c20f0": "0x80001000",
+    "0x820c20f4": "0x00000000",
+    "0x820c20f8": "0x00000000",
+    "0x820c20fc": "0x00000000",
+    "0x820c2120": "0x00000300",
+    "0x820c2148": "0x08800080",
+    "0x820c214c": "0x01020000",
+    "0x820c2190": "0x00000000",
+    "0x820c21a4": "0x00000000",
+    "0x820c21a8": "0x00000000",
+    "0x820c21ac": "0x00000000",
+    "0x820c80b4": "0x00000000",
+    "0x820ca0a0": "0x00000000",
+    "0x820ca0b0": "0x00003821",
+    "0x820ca0b4": "0xbfd4b4dd",
+    "0x820cc040": "0x000f0003",
+    "0x820cc048": "0x00000004",
+    "0x820cc160": "0x0000037d",
+    "0x820cc164": "0x837d000e",
+    "0x820cc804": "0x00213400",
+    "0x820d1000": "0x37010751",
+    "0x820d1280": "0x00000000",
+    "0x831000c4": "0xf4000000",
+    "0x83100108": "0x00000f18",
+    "0x83100120": "0x003e777f",
+    "0x83100130": "0x0000007f",
+    "0x831003f8": "0xa9aab71c",
+    "0x831100c4": "0xf4000000",
+    "0x83110108": "0x00000f18",
+    "0x83110120": "0x003e777f",
+    "0x83110130": "0x0000007f",
+    "0x831103f8": "0xa9a9b717",
+    "0x8311fc0c": "0xe0000000",
+    "0x831200c4": "0xf4000000",
+    "0x83120108": "0x00000f18",
+    "0x83120120": "0x003e777f",
+    "0x83120130": "0x0000007f",
+    "0x831203f8": "0xa8a8b715",
+    "0x831300c4": "0xf4000000",
+    "0x83130108": "0x00000f18",
+    "0x831303f8": "0xa9aab719",
+    "0x83180000": "0x00000000",
+    "0x83180014": "0x00000000",
+    "0x83180038": "0x00000000",
+    "0x8318003c": "0x00000000",
+    "0x8318c1a0": "0x00000480",
+    "0x831a2014": "0x008f1080",
+    "0x831a2030": "0x00000a00",
+    "0x831a2114": "0x008f1080",
+    "0x831a3078": "0x00000000",
+    "0x831a307c": "0x00000000",
+    "0x831a5008": "0x000000f0",
+    "0x831a5014": "0x00000000",
+    "0x831a5024": "0x00000000",
+    "0x831a5c00": "0x00000000",
+    "0x831a5df0": "0x00028300",
+    "0x831ad250": "0x00010400",
+    "0x831ada20": "0x18100001",
+    "0x831ada2c": "0x00001180",
+    "0x8301fc00": "0x00000000",
+    "0x8301fc0c": "0xe0000000",
+    "0x8308c1a0": "0x00000480",
+    "0x8308e334": "0x00000014",
+    "0x8308fd04": "0x2232301d",
+    "0x830ad434": "0x70303000",
+    "0x830ad750": "0x00000000"
+  },
+  "entries": [
+    {
+      "addr": "0x820f2144",
+      "value": "0x00000000",
+      "name_or_block": "WF_AGG_BN1_CTRL_0x144",
+      "band_scope": "band1"
+    },
+    {
+      "addr": "0x820f22ec",
+      "value": "0x00000000",
+      "name_or_block": "WF_AGG_BN1_STS_0x2EC",
+      "band_scope": "band1"
+    },
+    {
+      "addr": "0x820f3000",
+      "value": "0xf0007001",
+      "name_or_block": "WF_ARB_BN1_CTRL_0x000",
+      "band_scope": "band1"
+    },
+    {
+      "addr": "0x820f4004",
+      "value": "0x48008410",
+      "name_or_block": "WF_TMAC_BN1_SEC_CCA_0x004",
+      "band_scope": "band1"
+    },
+    {
+      "addr": "0x820f4394",
+      "value": "0x00020000",
+      "name_or_block": "WF_TMAC_BN1_CFG_0x394",
+      "band_scope": "band1"
+    },
+    {
+      "addr": "0x820f439c",
+      "value": "0x00020000",
+      "name_or_block": "WF_TMAC_BN1_CFG_0x39C",
+      "band_scope": "band1"
+    },
+    {
+      "addr": "0x820f506c",
+      "value": "0x00000000",
+      "name_or_block": "WF_RMAC_BN1_CFG_0x06C",
+      "band_scope": "band1"
+    },
+    {
+      "addr": "0x820f53e4",
+      "value": "0xfffe7eff",
+      "name_or_block": "WF_RMAC_BN1_CFG_0x3E4",
+      "band_scope": "band1"
+    },
+    {
+      "addr": "0x820f5600",
+      "value": "0x0b0f0f0f",
+      "name_or_block": "WF_RMAC_BN1_CFG_0x600",
+      "band_scope": "band1"
+    },
+    {
+      "addr": "0x820fc004",
+      "value": "0x70000000",
+      "name_or_block": "WF_MURU_BN1_CFG_0x004",
+      "band_scope": "band1"
+    },
+    {
+      "addr": "0x820fe04c",
+      "value": "0x0500544b",
+      "name_or_block": "WF_BN1_CTRL_0x04C",
+      "band_scope": "band1"
+    },
+    {
+      "addr": "0x820e2144",
+      "value": "0x00000000",
+      "name_or_block": "WF_AGG_BN0_CTRL_0x144",
+      "band_scope": "band0"
+    },
+    {
+      "addr": "0x820e3000",
+      "value": "0xf0007001",
+      "name_or_block": "WF_ARB_BN0_CTRL_0x000",
+      "band_scope": "band0"
+    },
+    {
+      "addr": "0x820e4004",
+      "value": "0x48008410",
+      "name_or_block": "WF_TMAC_BN0_SEC_CCA_0x004",
+      "band_scope": "band0"
+    },
+    {
+      "addr": "0x820e4394",
+      "value": "0x00020000",
+      "name_or_block": "WF_TMAC_BN0_CFG_0x394",
+      "band_scope": "band0"
+    },
+    {
+      "addr": "0x820e439c",
+      "value": "0x00020000",
+      "name_or_block": "WF_TMAC_BN0_CFG_0x39C",
+      "band_scope": "band0"
+    },
+    {
+      "addr": "0x820e506c",
+      "value": "0x00000000",
+      "name_or_block": "WF_RMAC_BN0_CFG_0x06C",
+      "band_scope": "band0"
+    },
+    {
+      "addr": "0x820ee04c",
+      "value": "0x0500544b",
+      "name_or_block": "WF_BN0_CTRL_0x04C",
+      "band_scope": "band0"
+    },
+    {
+      "addr": "0x820c00b0",
+      "value": "0x00100000",
+      "name_or_block": "WF_PLE_CTRL_0x0B0",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c0360",
+      "value": "0xf133fbbf",
+      "name_or_block": "WF_PLE_STS_0x360",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c0490",
+      "value": "0x00000000",
+      "name_or_block": "WF_PLE_CFG_0x490",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c0494",
+      "value": "0x00000000",
+      "name_or_block": "WF_PLE_CFG_0x494",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c1000",
+      "value": "0x00100001",
+      "name_or_block": "WF_PSE_CTRL_0x000",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c2014",
+      "value": "0x050173ff",
+      "name_or_block": "WF_UMAC_CFG_0x014",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c2090",
+      "value": "0x00000501",
+      "name_or_block": "WF_UMAC_CFG_0x090",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c20b8",
+      "value": "0x6090e088",
+      "name_or_block": "WF_UMAC_CFG_0x0B8",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c20e0",
+      "value": "0x00000205",
+      "name_or_block": "WF_UMAC_CFG_0x0E0",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c20f0",
+      "value": "0x80001000",
+      "name_or_block": "WF_UMAC_CFG_0x0F0",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c20f4",
+      "value": "0x00000000",
+      "name_or_block": "WF_UMAC_CFG_0x0F4",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c20f8",
+      "value": "0x00000000",
+      "name_or_block": "WF_UMAC_CFG_0x0F8",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c20fc",
+      "value": "0x00000000",
+      "name_or_block": "WF_UMAC_CFG_0x0FC",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c2120",
+      "value": "0x00000300",
+      "name_or_block": "WF_UMAC_CFG_0x120",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c2148",
+      "value": "0x08800080",
+      "name_or_block": "WF_UMAC_CFG_0x148",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c214c",
+      "value": "0x01020000",
+      "name_or_block": "WF_UMAC_CFG_0x14C",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c2190",
+      "value": "0x00000000",
+      "name_or_block": "WF_UMAC_CFG_0x190",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c21a4",
+      "value": "0x00000000",
+      "name_or_block": "WF_UMAC_CFG_0x1A4",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c21a8",
+      "value": "0x00000000",
+      "name_or_block": "WF_UMAC_CFG_0x1A8",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c21ac",
+      "value": "0x00000000",
+      "name_or_block": "WF_UMAC_CFG_0x1AC",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820c80b4",
+      "value": "0x00000000",
+      "name_or_block": "WF_UMAC_TOP_0x0B4",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820ca0a0",
+      "value": "0x00000000",
+      "name_or_block": "WF_MURU_TOP_CFG_0x0A0",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820ca0b0",
+      "value": "0x00003821",
+      "name_or_block": "WF_MURU_TOP_CFG_0x0B0",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820ca0b4",
+      "value": "0xbfd4b4dd",
+      "name_or_block": "WF_MURU_TOP_CFG_0x0B4",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820cc040",
+      "value": "0x000f0003",
+      "name_or_block": "WF_WTBLON_CFG_0x040",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820cc048",
+      "value": "0x00000004",
+      "name_or_block": "WF_WTBLON_CFG_0x048",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820cc160",
+      "value": "0x0000037d",
+      "name_or_block": "WF_WTBLON_CFG_0x160",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820cc164",
+      "value": "0x837d000e",
+      "name_or_block": "WF_WTBLON_CFG_0x164",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820cc804",
+      "value": "0x00213400",
+      "name_or_block": "WF_WTBLON_CFG_0x804",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820d1000",
+      "value": "0x37010751",
+      "name_or_block": "WF_COMMON_CFG_0x000",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x820d1280",
+      "value": "0x00000000",
+      "name_or_block": "WF_COMMON_CFG_0x280",
+      "band_scope": "common"
+    },
+    {
+      "addr": "0x831000c4",
+      "value": "0xf4000000",
+      "name_or_block": "PHY_BN1_WF0_BW_0x0C4",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x83100108",
+      "value": "0x00000f18",
+      "name_or_block": "PHY_BN1_WF0_BW_0x108",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x83100120",
+      "value": "0x003e777f",
+      "name_or_block": "PHY_BN1_WF0_CFG_0x120",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x83100130",
+      "value": "0x0000007f",
+      "name_or_block": "PHY_BN1_WF0_CFG_0x130",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831003f8",
+      "value": "0xa9aab71c",
+      "name_or_block": "PHY_BN1_WF0_STS_0x3F8",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831100c4",
+      "value": "0xf4000000",
+      "name_or_block": "PHY_BN1_WF1_BW_0x0C4",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x83110108",
+      "value": "0x00000f18",
+      "name_or_block": "PHY_BN1_WF1_BW_0x108",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x83110120",
+      "value": "0x003e777f",
+      "name_or_block": "PHY_BN1_WF1_CFG_0x120",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x83110130",
+      "value": "0x0000007f",
+      "name_or_block": "PHY_BN1_WF1_CFG_0x130",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831103f8",
+      "value": "0xa9a9b717",
+      "name_or_block": "PHY_BN1_WF1_STS_0x3F8",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x8311fc0c",
+      "value": "0xe0000000",
+      "name_or_block": "PHY_BN1_RF_BW_0xC0C",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831200c4",
+      "value": "0xf4000000",
+      "name_or_block": "PHY_BN1_WF2_BW_0x0C4",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x83120108",
+      "value": "0x00000f18",
+      "name_or_block": "PHY_BN1_WF2_BW_0x108",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x83120120",
+      "value": "0x003e777f",
+      "name_or_block": "PHY_BN1_WF2_CFG_0x120",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x83120130",
+      "value": "0x0000007f",
+      "name_or_block": "PHY_BN1_WF2_CFG_0x130",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831203f8",
+      "value": "0xa8a8b715",
+      "name_or_block": "PHY_BN1_WF2_STS_0x3F8",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831300c4",
+      "value": "0xf4000000",
+      "name_or_block": "PHY_BN1_WF3_BW_0x0C4",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x83130108",
+      "value": "0x00000f18",
+      "name_or_block": "PHY_BN1_WF3_BW_0x108",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831303f8",
+      "value": "0xa9aab719",
+      "name_or_block": "PHY_BN1_WF3_STS_0x3F8",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x83180000",
+      "value": "0x00000000",
+      "name_or_block": "PHY_BN1_RX_CTRL_0x000",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x83180014",
+      "value": "0x00000000",
+      "name_or_block": "PHY_BN1_RX_CTRL_0x014",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x83180038",
+      "value": "0x00000000",
+      "name_or_block": "PHY_BN1_RX_STS_0x038",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x8318003c",
+      "value": "0x00000000",
+      "name_or_block": "PHY_BN1_RX_CTRL_0x03C",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x8318c1a0",
+      "value": "0x00000480",
+      "name_or_block": "PHY_BN1_BW_CCA_0x1A0",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831a2014",
+      "value": "0x008f1080",
+      "name_or_block": "PHY_BN1_TX_CTRL_0x014",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831a2030",
+      "value": "0x00000a00",
+      "name_or_block": "PHY_BN1_TX_CTRL_0x030",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831a2114",
+      "value": "0x008f1080",
+      "name_or_block": "PHY_BN1_TX_CTRL_0x114",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831a3078",
+      "value": "0x00000000",
+      "name_or_block": "PHY_BN1_BW_CFG_0x078",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831a307c",
+      "value": "0x00000000",
+      "name_or_block": "PHY_BN1_BW_CFG_0x07C",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831a5008",
+      "value": "0x000000f0",
+      "name_or_block": "PHY_BN1_CTRL_0x008",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831a5014",
+      "value": "0x00000000",
+      "name_or_block": "PHY_BN1_STS_0x014",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831a5024",
+      "value": "0x00000000",
+      "name_or_block": "PHY_BN1_STS_0x024",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831a5c00",
+      "value": "0x00000000",
+      "name_or_block": "PHY_BN1_BW_CFG_0xC00",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831a5df0",
+      "value": "0x00028300",
+      "name_or_block": "PHY_BN1_BW_CFG_0xDF0",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831ad250",
+      "value": "0x00010400",
+      "name_or_block": "PHY_BN1_BW_CFG_0x250",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831ada20",
+      "value": "0x18100001",
+      "name_or_block": "PHY_BN1_BW_CFG_0xA20",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x831ada2c",
+      "value": "0x00001180",
+      "name_or_block": "PHY_BN1_BW_CFG_0xA2C",
+      "band_scope": "band1_phy"
+    },
+    {
+      "addr": "0x8301fc00",
+      "value": "0x00000000",
+      "name_or_block": "PHY_CMN_BW_STS_0xC00",
+      "band_scope": "common_phy"
+    },
+    {
+      "addr": "0x8301fc0c",
+      "value": "0xe0000000",
+      "name_or_block": "PHY_BN0_RF_BW_0xC0C",
+      "band_scope": "band0_phy"
+    },
+    {
+      "addr": "0x8308c1a0",
+      "value": "0x00000480",
+      "name_or_block": "PHY_BN0_BW_CCA_0x1A0",
+      "band_scope": "band0_phy"
+    },
+    {
+      "addr": "0x8308e334",
+      "value": "0x00000014",
+      "name_or_block": "PHY_BN0_BW_CFG_0x334",
+      "band_scope": "band0_phy"
+    },
+    {
+      "addr": "0x8308fd04",
+      "value": "0x2232301d",
+      "name_or_block": "PHY_BN0_BW_STS_0xD04",
+      "band_scope": "band0_phy"
+    },
+    {
+      "addr": "0x830ad434",
+      "value": "0x70303000",
+      "name_or_block": "PHY_CMN_BW_CFG_0x434",
+      "band_scope": "common_phy"
+    },
+    {
+      "addr": "0x830ad750",
+      "value": "0x00000000",
+      "name_or_block": "PHY_CMN_BW_STS_0x750",
+      "band_scope": "common_phy"
+    }
+  ]
+}

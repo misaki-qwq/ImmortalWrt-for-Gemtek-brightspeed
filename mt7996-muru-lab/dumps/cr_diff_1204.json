@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-25T12:07:03Z",
+  "allowlist_sha256": "8782715a9d829d20fc4b78881928921576f67e7f00e7f6ce59f1a5f3f7feac49",
+  "inputs": {
+    "collapsed_a": "cr_collapsed_a.json",
+    "collapsed_b": "cr_collapsed_b.json",
+    "healthy_a": "cr_healthy_a.json",
+    "healthy_b": "cr_healthy_b.json"
+  },
+  "summary": {
+    "total_registers": 93,
+    "sticky_diff_count": 3,
+    "volatile_count": 6,
+    "unchanged_count": 84
+  },
+  "sticky_diffs": [
+    {
+      "addr": "0x820c20e0",
+      "name_or_block": "WF_UMAC_CFG_0x0E0",
+      "band_scope": "common",
+      "wm_xref_addr": "0xe00b97c0",
+      "wm_insn": "83a7070e (lw a5, 0xe0(a5))",
+      "access_observed": "RO (lw)",
+      "collapsed": "0x00000208",
+      "healthy": "0x00000205",
+      "xor_mask": "0x0000000d",
+      "bits_set_in_collapsed": "0x00000008",
+      "bits_cleared_in_collapsed": "0x00000005",
+      "changed_bit_indices": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "addr": "0x820c20f0",
+      "name_or_block": "WF_UMAC_CFG_0x0F0",
+      "band_scope": "common",
+      "wm_xref_addr": "0xe00b97ce",
+      "wm_insn": "83a7070f (lw a5, 0xf0(a5))",
+      "access_observed": "RO (lw)",
+      "collapsed": "0xd7920792",
+      "healthy": "0x80001000",
+      "xor_mask": "0x57921792",
+      "bits_set_in_collapsed": "0x57920792",
+      "bits_cleared_in_collapsed": "0x00001000",
+      "changed_bit_indices": [
+        1,
+        4,
+        7,
+        8,
+        9,
+        10,
+        12,
+        17,
+        20,
+        23,
+        24,
+        25,
+        26,
+        28,
+        30
+      ]
+    },
+    {
+      "addr": "0x820c20f4",
+      "name_or_block": "WF_UMAC_CFG_0x0F4",
+      "band_scope": "common",
+      "wm_xref_addr": "0xe00b97dc",
+      "wm_insn": "83a7470f (lw a5, 0xf4(a5))",
+      "access_observed": "RO (lw)",
+      "collapsed": "0x7ef00000",
+      "healthy": "0x00000000",
+      "xor_mask": "0x7ef00000",
+      "bits_set_in_collapsed": "0x7ef00000",
+      "bits_cleared_in_collapsed": "0x00000000",
+      "changed_bit_indices": [
+        20,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ]
+    }
+  ],
+  "volatile": [
+    {
+      "addr": "0x820c20f8",
+      "name_or_block": "WF_UMAC_CFG_0x0F8",
+      "band_scope": "common",
+      "wm_xref_addr": "0xe00b97ea",
+      "collapsed_a": "0xd9f619f6",
+      "collapsed_b": "0xfa241a24",
+      "healthy_a": "0x00000000",
+      "healthy_b": "0x00000000",
+      "volatile_in_collapsed": true,
+      "volatile_in_healthy": false
+    },
+    {
+      "addr": "0x820c20fc",
+      "name_or_block": "WF_UMAC_CFG_0x0FC",
+      "band_scope": "common",
+      "wm_xref_addr": "0xe00b97f8",
+      "collapsed_a": "0x984e0000",
+      "collapsed_b": "0xa5f10002",
+      "healthy_a": "0x00000000",
+      "healthy_b": "0x00000000",
+      "volatile_in_collapsed": true,
+      "volatile_in_healthy": false
+    },
+    {
+      "addr": "0x831003f8",
+      "name_or_block": "PHY_BN1_WF0_STS_0x3F8",
+      "band_scope": "band1_phy",
+      "wm_xref_addr": "0xe0123324",
+      "collapsed_a": "0xb8b8b749",
+      "collapsed_b": "0xa8a9b721",
+      "healthy_a": "0xbebfc256",
+      "healthy_b": "0xa9aab71c",
+      "volatile_in_collapsed": true,
+      "volatile_in_healthy": true
+    },
+    {
+      "addr": "0x831103f8",
+      "name_or_block": "PHY_BN1_WF1_STS_0x3F8",
+      "band_scope": "band1_phy",
+      "wm_xref_addr": "0xe012332c",
+      "collapsed_a": "0xa9aab726",
+      "collapsed_b": "0xaaaab727",
+      "healthy_a": "0xc1c2c45d",
+      "healthy_b": "0xa9a9b717",
+      "volatile_in_collapsed": true,
+      "volatile_in_healthy": true
+    },
+    {
+      "addr": "0x831203f8",
+      "name_or_block": "PHY_BN1_WF2_STS_0x3F8",
+      "band_scope": "band1_phy",
+      "wm_xref_addr": "0xe0123334",
+      "collapsed_a": "0xaaaab72b",
+      "collapsed_b": "0xababb72e",
+      "healthy_a": "0xc0c1c45a",
+      "healthy_b": "0xa8a8b715",
+      "volatile_in_collapsed": true,
+      "volatile_in_healthy": true
+    },
+    {
+      "addr": "0x831303f8",
+      "name_or_block": "PHY_BN1_WF3_STS_0x3F8",
+      "band_scope": "band1_phy",
+      "wm_xref_addr": "0xe0123340",
+      "collapsed_a": "0xa9aab726",
+      "collapsed_b": "0xa9a9b726",
+      "healthy_a": "0xc7c7ca69",
+      "healthy_b": "0xa9aab719",
+      "volatile_in_collapsed": true,
+      "volatile_in_healthy": true
+    }
+  ]
+}

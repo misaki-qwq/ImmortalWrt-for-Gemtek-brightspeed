@@ -1,0 +1,19 @@
+{
+  "patch_id": "mt7996_wm_1204_dl_ofdma_gate",
+  "bit_mask": "0x2",
+  "issue": "openwrt/mt76#1204",
+  "summary": "Gate one-way per-band DL OFDMA latch in muruSetBandCap (0xe013482a) so fgDlOfdmaEn/fgDlOfdmaCap stay 0 across all bands, preventing multi-user DL OFDMA radio-wide MCS 1-2 collapse while preserving DL MU-MIMO, UL OFDMA/MU-MIMO, and SU TX",
+  "target_chip_id": "0x16",
+  "target_fw_ver": "____000000",
+  "target_build_date": "20260721003035",
+  "sites": [
+    {
+      "name": "muruSetBandCap_skip_dl_ofdma_latch",
+      "function": "muruSetBandCap",
+      "addr": "0xe0134860",
+      "orig_hex": "99ce",
+      "patched_hex": "39a8",
+      "rationale": "Replace c.beqz a3, 0xe013487e (+30) with unconditional c.j 0xe013487e (+30) at 0xe0134860. Holds both fgDlOfdmaEn[0..2] (+0x4273) and fgDlOfdmaCap[0..2] (+0x49d7) at 0, blocking STA-count restore (0xe0136666), DL OFDMA candidate pairing (0xe011620e), SPL (0x00930262), and RU tone-plan allocation (0x00936188->0x00933890->0x00936456) even when fgDlMimoEn[band]==1."
+    }
+  ]
+}

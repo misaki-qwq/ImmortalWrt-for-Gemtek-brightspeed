@@ -1,0 +1,167 @@
+From: sdk-sdo-diff <research@mt7996-muru-lab>
+Subject: [PATCH RFC 2/2] wifi: mt76: mt7996: backport WM-only STA_REC_TX_CAP for wide-BW MLO BA
+
+Backport STA_REC_TX_CAP (tag = 0x2f) from mediatek/softmac_mt76 (mp4.2/mp4.3)
+to signal ampdu_limit_en = true to WM when setting up TX BlockAck (buf_size
+>= 1024) for >2-NSS MLO peers operating simultaneously on 160 MHz + 320 MHz
+links.
+
+WM handler verification (dumps/mt7996_wm_20260721.elf):
+- STA_REC_UPDATE subtag table 0xe013fcb0[36]: tag = 0x2f -> 0xe0092d0a
+- 0xe0092d12: lbu a1, 0x4(a5) (exact 8-byte TLV: tag, len, ampdu_limit_en, rsv[3])
+- 0xe0092d18 -> 0xe00f21c8 -> 0xe00f063c: sb s0, 0x12(a0) on MLD table 0xe01dd5f0
+- Targets MCU_WM_UNI_CMD(STA_REC_UPDATE) exclusively (zero WA exposure).
+
+Note: Does not activate for 2x2 clients (min(ap_nss, sta_nss) <= 2).
+
+Target baseline: openwrt/mt76@d51a5f8f
+---
+diff --git a/mt76_connac_mcu.h b/mt76_connac_mcu.h
+index 3460b32..6a715d3 100644
+--- a/mt76_connac_mcu.h
++++ b/mt76_connac_mcu.h
+@@ -869,6 +869,7 @@ enum {
+ 	STA_REC_HDRT = 0x28,
+ 	STA_REC_EML_OP = 0x29,
+ 	STA_REC_HDR_TRANS = 0x2B,
++	STA_REC_TX_CAP = 0x2f,
+ 	STA_REC_PS_LEAVE = 0x45,
+ 	STA_REC_CLEAR_TX_AIRTIME = 0x5A,
+ 	STA_REC_MAX_NUM
+diff --git a/mt7996/mcu.c b/mt7996/mcu.c
+index db02a07..e314e39 100644
+--- a/mt7996/mcu.c
++++ b/mt7996/mcu.c
+@@ -3069,6 +3069,101 @@ mt7996_mcu_sta_ba(struct mt7996_dev *dev, struct mt76_vif_link *mvif,
+ 				     MCU_WMWA_UNI_CMD(STA_REC_UPDATE), true);
+ }
+ 
++static bool
++mt7996_check_limit_ampdu_en(struct mt7996_dev *dev, struct ieee80211_vif *vif,
++			    struct ieee80211_ampdu_params *params,
++			    unsigned long links)
++{
++	struct ieee80211_sta *sta = params->sta;
++	unsigned int link_id;
++	bool bw320 = false, bw160 = false;
++
++	if (!sta->mlo || params->buf_size < 1024)
++		return false;
++
++	for_each_set_bit(link_id, &links, IEEE80211_MLD_MAX_NUM_LINKS) {
++		struct ieee80211_link_sta *link_sta;
++		struct mt7996_vif_link *link;
++		struct mt76_phy *phy;
++		struct ieee80211_eht_mcs_nss_supp_bw *ss = NULL;
++		u8 sta_bw = 0, ap_nss, sta_nss;
++
++		link_sta = link_sta_dereference_protected(sta, link_id);
++		link = mt7996_vif_link(dev, vif, link_id);
++		if (!link_sta || !link)
++			continue;
++
++		phy = link->phy->mt76;
++		switch (phy->chandef.width) {
++		case NL80211_CHAN_WIDTH_160:
++			if (link_sta->bandwidth >= IEEE80211_STA_RX_BW_160) {
++				ss = &link_sta->eht_cap.eht_mcs_nss_supp.bw._160;
++				sta_bw = NL80211_CHAN_WIDTH_160;
++			}
++			break;
++		case NL80211_CHAN_WIDTH_320:
++			if (link_sta->bandwidth == IEEE80211_STA_RX_BW_320) {
++				ss = &link_sta->eht_cap.eht_mcs_nss_supp.bw._320;
++				sta_bw = NL80211_CHAN_WIDTH_320;
++			}
++			break;
++		default:
++			break;
++		}
++
++		if (!ss)
++			continue;
++
++		ap_nss = hweight8(phy->antenna_mask);
++		sta_nss = max(u8_get_bits(ss->rx_tx_mcs11_max_nss, IEEE80211_EHT_MCS_NSS_RX),
++			      u8_get_bits(ss->rx_tx_mcs13_max_nss, IEEE80211_EHT_MCS_NSS_RX));
++
++		if (min(ap_nss, sta_nss) <= 2)
++			continue;
++
++		if (sta_bw == NL80211_CHAN_WIDTH_160)
++			bw160 = true;
++		else if (sta_bw == NL80211_CHAN_WIDTH_320)
++			bw320 = true;
++	}
++
++	return bw320 && bw160;
++}
++
++static int
++mt7996_mcu_sta_tx_cap(struct mt7996_dev *dev, struct ieee80211_vif *vif,
++		      struct ieee80211_ampdu_params *params,
++		      unsigned long links)
++{
++	struct ieee80211_sta *sta = params->sta;
++	struct mt7996_sta *msta = (struct mt7996_sta *)sta->drv_priv;
++	struct mt7996_sta_link *msta_link;
++	struct mt76_vif_link *mlink;
++	struct sta_rec_tx_cap *tx_cap;
++	struct sk_buff *skb;
++	struct tlv *tlv;
++
++	if (!mt7996_check_limit_ampdu_en(dev, vif, params, links))
++		return 0;
++
++	msta_link = mt7996_sta_link_protected(dev, msta, msta->deflink_id);
++	mlink = mt76_vif_link(&dev->mt76, vif, msta->deflink_id);
++	if (!msta_link || !mlink)
++		return -EINVAL;
++
++	skb = __mt76_connac_mcu_alloc_sta_req(&dev->mt76, mlink, &msta_link->wcid,
++					      MT7996_STA_UPDATE_MAX_SIZE);
++	if (IS_ERR(skb))
++		return PTR_ERR(skb);
++
++	tlv = mt76_connac_mcu_add_tlv(skb, STA_REC_TX_CAP, sizeof(*tx_cap));
++	tx_cap = (struct sta_rec_tx_cap *)tlv;
++	tx_cap->ampdu_limit_en = true;
++
++	return mt76_mcu_skb_send_msg(&dev->mt76, skb,
++				     MCU_WM_UNI_CMD(STA_REC_UPDATE), true);
++}
++
+ /** starec & wtbl **/
+ int mt7996_mcu_add_tx_ba(struct mt7996_dev *dev,
+ 			 struct ieee80211_ampdu_params *params,
+@@ -3080,6 +3175,12 @@ int mt7996_mcu_add_tx_ba(struct mt7996_dev *dev,
+ 	unsigned int link_id;
+ 	int ret = 0;
+ 
++	if (enable) {
++		ret = mt7996_mcu_sta_tx_cap(dev, vif, params, links);
++		if (ret)
++			return ret;
++	}
++
+ 	for_each_set_bit(link_id, &links, IEEE80211_MLD_MAX_NUM_LINKS) {
+ 		struct mt7996_sta_link *msta_link;
+ 		struct mt7996_vif_link *link;
+diff --git a/mt7996/mcu.h b/mt7996/mcu.h
+index 87a7ac9..d832f17 100644
+--- a/mt7996/mcu.h
++++ b/mt7996/mcu.h
+@@ -766,6 +766,13 @@ struct sta_rec_ba_uni {
+ 	u8 __rsv[3];
+ } __packed;
+ 
++struct sta_rec_tx_cap {
++	__le16 tag;
++	__le16 len;
++	u8 ampdu_limit_en;
++	u8 rsv[3];
++} __packed;
++
+ struct sta_rec_eht {
+ 	__le16 tag;
+ 	__le16 len;
