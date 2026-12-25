@@ -8,12 +8,13 @@ and new settings intact. Rebased for Argon 3.2.0 main background options.
 diff --git a/root/etc/config/argon b/root/etc/config/argon
 --- a/root/etc/config/argon
 +++ b/root/etc/config/argon
-@@ -1,3 +1,3 @@
+@@ -1,4 +1,4 @@
  config global
 -	option login_style 'classic'
 +	option login_style 'centered'
+ 	option radius_scale '1'
  	option primary '#5e72e4'
-@@ -6,8 +6,8 @@
+@@ -7,8 +7,8 @@
  	option dark_glass_mode 'inherit'
 -	option blur '10'
 -	option blur_dark '10'
